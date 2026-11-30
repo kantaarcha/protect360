@@ -261,15 +261,15 @@ export const PER_TAB_TUTORIAL_STEPS = {
       id: 'ov-step-1-emergency',
       page: 'overview',
       badgeType: 'core',
-      selectors: ['#emergency-fund-title', '.emergency-card'],
+      selectors: ['#emergency-fund-title', '.emergency-card', '#cta-check-gap'],
       spotlightSelector: '.emergency-card',
       title: {
-        th: '1/4 เงินออมฉุกเฉิน & เป้ากันชนชีวิต',
-        en: '1/4 Liquid Emergency Reserve & Cushion',
+        th: '1/6 เงินออมฉุกเฉินพร้อมใช้ & เป้าหมายกันชน',
+        en: '1/6 Liquid Emergency Reserve & Cushion Goal',
       },
       body: {
-        th: 'กล่องนี้บอกว่าตอนนี้คุณมีเงินเย็นพร้อมใช้พออยู่ได้กี่เดือนหากรายได้สะดุด (เป้าหมายวัยเริ่มทำงานคือ 3–6 เดือน) พร้อมตัวเลขบอกชัด ๆ ว่ายังขาดอีกเท่าไร',
-        en: 'Shows how many months of expenses your liquid cash reserve currently covers (target 3–6 months for First Jobbers) and the exact remaining gap.',
+        th: 'กล่องนี้บอกว่าตอนนี้คุณมีเงินเย็นพร้อมใช้พออยู่ได้กี่เดือนหากรายได้สะดุด (ปรับเป้าหมายได้ 1 / 3 / 6 เดือน) พร้อมตัวเลขบอกชัดว่ายังขาดอีกเท่าไร และปุ่มลัด "เช็ก Protection Gap"',
+        en: 'Shows how many months of expenses your liquid cash reserve covers (switch 1 / 3 / 6 month targets), your remaining gap, and a shortcut to check Protection Gap.',
       },
       plainTip: {
         th: 'ยอดเงินสำรองจะเพิ่มขึ้นเองเมื่อคุณบันทึกรายการประเภท "เงินสำรอง" ในแท็บ AutoKey',
@@ -283,12 +283,12 @@ export const PER_TAB_TUTORIAL_STEPS = {
       selectors: ['.metrics-grid-2x2'],
       spotlightSelector: '.metrics-grid-2x2',
       title: {
-        th: '2/4 สรุปรายเดือน 4 ช่อง (กดดูรายละเอียดได้)',
-        en: '2/4 Monthly 4-Metric Summary (Tap for Breakdown)',
+        th: '2/6 สรุปกระแสเงินรายเดือน 4 ช่องหลัก',
+        en: '2/6 Monthly 4-Metric Cashflow Summary',
       },
       body: {
-        th: 'สรุปรายรับ รายจ่าย เงินเหลือออมต่อเดือน และเบี้ยประกันส่วนตัวแบบไม่ต้องกดเครื่องคิดเลขเอง แต่ละช่องสามารถคลิกเพื่อเปิดดูที่มาและสูตรคำนวณอย่างง่ายได้',
-        en: 'Summarizes monthly income, expenses, savings rate, and self-paid premiums automatically. Click any card to inspect its breakdown formula.',
+        th: 'รวมรายรับต่อเดือน รายจ่ายต่อเดือน เงินออมสุทธิ และเบี้ยประกันที่จ่ายเอง (% ของรายได้) อัตโนมัติ ไม่ต้องกดเครื่องคิดเลขเอง และสามารถคลิกการ์ดเพื่อดูรายละเอียดประกอบได้',
+        en: 'Automatically summarizes monthly income, expenses, net savings, and self-paid premiums (% of income). Tap cards for deeper calculation breakdowns.',
       },
       plainTip: {
         th: 'เกณฑ์แนะนำแบบง่าย: พยายามให้รายจ่ายรวมไม่เกินรายรับ และมีเงินออมเหลือทุกเดือน',
@@ -296,41 +296,79 @@ export const PER_TAB_TUTORIAL_STEPS = {
       },
     },
     {
-      id: 'ov-step-3-coverages',
+      id: 'ov-step-3-coverage-chart',
+      page: 'overview',
+      badgeType: 'core',
+      selectors: ['#protection-chart-title', '.chart-card'],
+      spotlightSelector: '.chart-card',
+      title: {
+        th: '3/6 กราฟเปรียบเทียบ "ความคุ้มครองที่มีจริง vs ที่ควรมี"',
+        en: '3/6 Actual Coverage vs Recommended Benchmark Chart',
+      },
+      body: {
+        th: 'เปรียบเทียบเกราะความคุ้มครองที่มีอยู่จริงกับเกณฑ์พื้นฐานครบทั้ง 6 ด้านสำคัญ (รักษาพยาบาล, อุบัติเหตุ, โรคร้ายแรง, ทุพพลภาพ, ขาดรายได้, ครอบครัว/หนี้) เพื่อให้เห็นชัดเจนว่าจุดไหนยังขาดอยู่',
+        en: 'Compares your active coverage against baseline protection benchmarks across all 6 core pillars so you spot exact gaps visually.',
+      },
+      plainTip: {
+        th: 'จุดที่แท่ง "ที่มีจริง" ยังต่ำกว่า "ที่ควรมี" คือจุดที่ควรเข้าไปเช็กเพิ่มเติม',
+        en: 'Focus on pillars where the actual bar falls notably short of the recommended benchmark.',
+      },
+    },
+    {
+      id: 'ov-step-4-coverages',
       page: 'overview',
       badgeType: 'core',
       selectors: ['#add-coverage-btn', '.coverage-card-panel'],
       spotlightSelector: '.coverage-card-panel',
       title: {
-        th: '3/4 สิทธิและกรมธรรม์ของฉัน (+ เพิ่มสิทธิ)',
-        en: '3/4 My Benefits & Policies (+ Add Coverage)',
+        th: '4/6 สิทธิและกรมธรรม์ของฉัน (+ เพิ่มสิทธิ)',
+        en: '4/6 My Benefits & Policies (+ Add Coverage)',
       },
       body: {
-        th: 'รวบรวมสิทธิที่คุณมีทั้งหมดไว้ที่เดียว (เช่น ประกันสังคม ม.33 ประกันกลุ่มบริษัท หรือประกันส่วนตัว) สามารถกด "+ เพิ่มสิทธิ" เพื่อกรอกวงเงินหรือปรับปรุงรายการที่มีอยู่ได้ทันที',
-        en: 'Keeps all your active protections in one place (SSO Sec. 33, company group plan, or personal policies). Tap "+ Add Coverage" to record or update limits.',
+        th: 'กระเป๋ารวมสิทธิที่คุณมีทั้งหมดไว้ที่เดียว (เช่น ประกันสังคม ม.33, ประกันกลุ่มบริษัท, หรือกรมธรรม์ส่วนตัว) เลื่อนดูหลายใบได้ กดแก้ชื่อผู้ถือสิทธิ หรือกด "+ เพิ่มสิทธิ" ได้ทันที',
+        en: 'Central wallet of all your benefits (SSO Sec. 33, company group insurance, or personal policies). Scroll through cards, edit holder names, or tap "+ Add Coverage".',
       },
       plainTip: {
-        th: 'ช่อง "ความคุ้มครองที่มีจริง vs ที่ควรมี" ด้านบนของกล่องจะเทียบให้ดูว่าครอบคลุมความเสี่ยงพื้นฐานกี่ % แล้ว',
-        en: 'The coverage comparison bar shows what % of baseline risk is currently protected.',
+        th: 'เพิ่มหรืออัปเดตสิทธิตรงนี้แล้ว กราฟด้านซ้ายจะคำนวณความคุ้มครองรวมให้อัตโนมัติทันที',
+        en: 'Updating cards here recalculates your comparison chart and risk score immediately.',
       },
     },
     {
-      id: 'ov-step-4-pillars',
+      id: 'ov-step-5-pillars',
       page: 'overview',
       badgeType: 'core',
-      selectors: ['.risk-status-strip', '#cta-check-gap'],
+      selectors: ['.risk-status-strip'],
       spotlightSelector: '.risk-status-strip',
       title: {
-        th: '4/4 แถบเช็กความเสี่ยง 3 มิติ & ปุ่มเจาะลึก',
-        en: '4/4 3-Pillar Risk Status Strip',
+        th: '5/6 แถบสถานะความเสี่ยง 3 มิติ',
+        en: '5/6 3-Pillar Risk Status Strip',
       },
       body: {
-        th: 'แถบด้านล่างแบ่งความเสี่ยงเป็น 3 เรื่องเข้าใจง่าย: สุขภาพและอุบัติเหตุ, รายได้ฉุกเฉิน, และทรัพย์สิน/รถ หากเห็นสีเหลืองหรือแดง กดที่การ์ดเพื่อเข้าไปเช็กแผนแก้ไขในหน้า วิเคราะห์ความเสี่ยง ได้ทันที',
-        en: 'Breaks risk into 3 plain pillars: Health & Accident, Income Reserve, and Assets/Auto. Tap any card to review detailed action steps in Risk Analysis.',
+        th: 'สรุปความเสี่ยงเข้าใจง่าย 3 ด้าน: สุขภาพและอุบัติเหตุ, รายได้ฉุกเฉิน, และทรัพย์สิน/รถ หากเห็นสีเหลืองหรือแดง กดที่การ์ดเพื่อกระโดดไปดูวิธีปรับแก้ในหน้า วิเคราะห์ความเสี่ยง ได้เลย',
+        en: 'Tracks 3 key pillars: Health & Accident, Income Reserve, and Assets/Auto. Tap any card to jump directly into actionable recommendations in Risk Analysis.',
       },
       plainTip: {
         th: 'สีเขียว = พร้อมแล้ว · สีเหลือง = ควรเสริมเพิ่ม · สีแดง = จุดที่ควรรีบอุดช่องว่างก่อน',
         en: 'Green = ready · Amber = room to strengthen · Red = top priority gap to address.',
+      },
+    },
+    {
+      id: 'ov-step-6-activities-promo',
+      page: 'overview',
+      badgeType: 'optional',
+      selectors: ['.activities-card', '#activities-search-input', '.ov-promo-carousel'],
+      spotlightSelector: '.activities-card',
+      title: {
+        th: '6/6 กิจกรรมล่าสุด & ฟีเจอร์แนะนำด้านล่าง',
+        en: '6/6 Recent Activities & Bottom Feature Highlights',
+      },
+      body: {
+        th: 'ด้านล่างมีตารางกิจกรรมล่าสุดให้พิมพ์ค้นหาหรือกรองดูรายรับ-รายจ่ายได้จากหน้านี้ทันที พร้อมแถบแนะนำฟีเจอร์หลัก (เกมเอาตัวรอด, AutoKey, คลังความรู้, และงานวิจัยเบื้องหลัง) สำหรับกดข้ามไปใช้งานต่อ',
+        en: 'Search and filter recent transactions right inside Recent Activities, plus explore the bottom highlight carousel for quick jumps to Survival Game, AutoKey, Knowledge Hub, and About Research.',
+      },
+      plainTip: {
+        th: 'อยากบันทึกรายการใหม่หรือดูปฏิทินรายวัน 30 วัน กดไปที่แท็บ AutoKey ได้เลยครับ',
+        en: 'Head to the AutoKey tab whenever you want to log new items or inspect the 30-day calendar.',
       },
     },
   ],
@@ -862,8 +900,8 @@ export const PER_TAB_TUTORIAL_STEPS = {
 // First-visit inline invite copy shown once per tab (Option A integration)
 export const TAB_BANNER_META = {
   overview: {
-    th: 'เพิ่งเข้าหน้าภาพรวมครั้งแรก — ให้ช่วยพาชี้จุดอ่านคะแนนความเสี่ยงและเงินสำรอง 4 ขั้นตอนไหม? (~25 วิ)',
-    en: 'First time in Overview — take a 4-step walkthrough of your summary cards? (~25 sec)',
+    th: 'เพิ่งเข้าหน้าภาพรวมครั้งแรก — ให้ช่วยพาชี้จุดอ่านทุกส่วนในหน้านี้ 6 ขั้นตอนไหม?',
+    en: 'First time in Overview — take a 6-step walkthrough of every section on this page?',
   },
   smartlog: {
     th: 'แท็บ AutoKey มีเครื่องมือเยอะมาก (สแกนสลิป, แยกเงินสำรอง, หมวดหมู่เอง, Excel) — ดูสอนใช้งาน 5 ขั้นไหม?',
