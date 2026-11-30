@@ -32,9 +32,9 @@ export const TUTORIAL_UI_COPY = {
     helpMenuTitle: 'ตัวช่วย & คู่มือการใช้งาน',
     helpThisPage: 'สอนใช้แท็บนี้',
     helpFullTour: 'ทัวร์ภาพรวมทั้งเว็บ (8 ขั้น)',
-    helpWatchDemo: 'ดูวิดีโอสาธิต (Demo)',
+    helpWatchDemo: 'ดูวิดีโอแนะนำ',
     demoModalBadge: 'วิดีโอแนะนำก่อนเริ่มใช้งาน • ~1.5 นาที',
-    demoModalTitle: 'วิดีโอตัวอย่างการใช้งาน PROTECT360',
+    demoModalTitle: 'วิดีโอแนะนำการใช้งาน PROTECT360',
     demoModalClose: 'ปิดคลิป',
     demoModalStartTour: 'ไปโหมดฝึกสอน →',
     gateSkipBtn: 'ข้ามคลิป (Skip)',
@@ -807,7 +807,7 @@ export const PER_TAB_TUTORIAL_STEPS = {
         en: '2/3 Personal Profile & Replay Walkthroughs',
       },
       body: {
-        th: 'แก้ไขชื่อ อาชีพ และเป้าเงินสำรองได้ที่บล็อกโปรไฟล์ ส่วนบล็อก "หน้าต้อนรับ วิดีโอสาธิต และโหมดฝึกสอน" ด้านล่างรวบรวมปุ่มเปิดหน้าต้อนรับ ฝึกสอน วิดีโอ Demo 9:16 และรีเซ็ตแถบแนะนำเฉพาะหน้าไว้ในที่เดียว',
+        th: 'แก้ไขชื่อ อาชีพ และเป้าเงินสำรองได้ที่บล็อกโปรไฟล์ ส่วนบล็อก "หน้าต้อนรับ วิดีโอแนะนำ และโหมดฝึกสอน" ด้านล่างรวบรวมปุ่มเปิดหน้าต้อนรับ ฝึกสอน วิดีโอแนะนำ 9:16 และรีเซ็ตแถบแนะนำเฉพาะหน้าไว้ในที่เดียว',
         en: 'Edit your name, occupation, and reserve goal in Profile, while the Walkthrough block below houses Welcome replay, Interactive Tour, 9:16 Demo Video, and Per-Tab guide resets.',
       },
       plainTip: {

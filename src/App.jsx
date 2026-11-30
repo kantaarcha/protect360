@@ -212,8 +212,6 @@ function AppShellContent() {
   const handleDeclineTutorialPrompt = () => {
     saveTutorialStatus('skipped');
     setTutorialStatus('skipped');
-    // Avoid immediately showing an overview inline banner right after declining
-    setTabTutorialStatuses(saveTabTutorialStatus('overview', 'dismissed'));
     setTutorialPromptOpen(false);
   };
 
